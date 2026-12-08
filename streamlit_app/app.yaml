@@ -1,8 +1,5 @@
-command: [
-  "streamlit", 
-  "run",
-  "server.py"
-]
+
+command: ['streamlit', 'run', 'app.py']
 
 env:
   - name: DATABRICKS_WAREHOUSE_ID
