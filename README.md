@@ -93,6 +93,72 @@ Os resultados da camada Gold são consultados por uma aplicação Streamlit publ
 - `streamlit_app/app.yaml` - Configuração do aplicativo.
 - `streamlit_app/requirements.txt` - Dependências Python.
 
+
+## Como reproduzir o projeto
+
+### 1. Preparar o ambiente
+
+- Criar uma conta no Databricks Free Edition.
+- Criar um Volume gerenciado no Unity Catalog:
+  `workspace.default.airbnb_raw`
+- Importar o arquivo anonimizado `reservas_anonimizadas.csv` para o Volume.
+
+O arquivo CSV utilizado contém as colunas:
+`id_reserva`, `checkin`, `checkout`, `noites`,
+`receita_bruta_brl`, `taxa_airbnb_brl` e
+`recebido_apos_taxa_brl`.
+
+### 2. Executar os notebooks
+
+Importar os arquivos da pasta `notebooks/` para o
+workspace Databricks e executá-los nesta ordem:
+
+1. `01_ingestao_bronze.py` - Ingestão dos dados.
+2. `02_tratamento_silver.py` - Validação e tratamento.
+3. `03_indicadores_gold.py` - Cálculo dos indicadores.
+
+Os notebooks utilizam o catálogo `workspace` e o
+schema `default`. Caso sejam utilizados outros nomes,
+os caminhos das tabelas devem ser ajustados.
+
+### 3. Configurar a orquestração
+
+No Databricks Lakeflow Jobs, criar um Job com três tarefas:
+
+- `bronze` - Sem dependências.
+- `silver` - Depende de `bronze`.
+- `gold` - Depende de `silver`.
+
+Configurar cada tarefa para executar seu respectivo
+notebook usando Serverless.
+
+### 4. Configurar o Streamlit
+
+Criar um aplicativo no Databricks Apps utilizando
+os arquivos da pasta `streamlit_app/`.
+
+Adicionar os seguintes recursos:
+
+- SQL Warehouse com permissão `Can use`.
+- Tabela `workspace.default.gold_indicadores_reservas`
+  com permissão `Can select`.
+- Tabela `workspace.default.gold_receita_mensal`
+  com permissão `Can select`.
+
+As chaves dos recursos devem corresponder às
+configurações definidas no arquivo `app.yaml`.
+
+### 5. Publicar a aplicação
+
+Realizar o Deploy do aplicativo no Databricks Apps.
+
+O Streamlit consultará as tabelas Gold por meio do
+SQL Warehouse, exibindo os indicadores e o gráfico mensal.
+
+O processamento é executado manualmente pelo Job.
+Não há agendamento periódico configurado.
+
+
 ## Origem dos dados
 
 Os dados utilizados são provenientes do projeto pessoal [Airbnb Superhost Analytics](https://github.com/homerocamargo/airbnb-superhost-analytics), desenvolvido com informações reais e anonimizadas de uma propriedade administrada pelo autor.
