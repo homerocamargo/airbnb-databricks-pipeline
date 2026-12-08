@@ -1,0 +1,21 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credenciais e configuracoes locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.databrickscfg
+
+# Dados locais
+data/raw/
+data/private/
+
+# VS Code
+.vscode/

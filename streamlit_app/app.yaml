@@ -1,0 +1,15 @@
+command: [
+  "streamlit", 
+  "run",
+  "server.py"
+]
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+
+  - name: GOLD_INDICADORES_TABLE
+    valueFrom: gold_indicadores
+
+  - name: GOLD_RECEITA_MENSAL_TABLE
+    valueFrom: gold_receita_mensal

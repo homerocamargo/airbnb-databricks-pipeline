@@ -1,0 +1,92 @@
+# Airbnb Analytics - Data Engineering Pipeline
+
+Projeto de Engenharia de Dados desenvolvido com **Databricks, PySpark, SQL e Delta Lake**, utilizando dados reais e anonimizados de reservas do Airbnb.
+
+O objetivo é construir um pipeline de ingestão, tratamento, validação e transformação dos dados, disponibilizando indicadores financeiros em uma aplicação Streamlit conectada ao Databricks.
+
+## Arquitetura
+
+O projeto utiliza a arquitetura Medallion, organizada em três camadas:
+
+**Bronze - Ingestão**
+
+- Leitura dos arquivos CSV com PySpark.
+- Armazenamento dos dados em tabelas Delta Lake.
+- Preservação dos arquivos originais em um Unity Catalog Volume.
+
+**Silver - Tratamento e qualidade**
+
+- Verificação de identificadores vazios e duplicados.
+- Validação de datas de check-in e check-out.
+- Conferência da quantidade de noites.
+- Conversão de valores financeiros para Decimal.
+- Verificação de inconsistências financeiras.
+- Interrupção do processamento quando as regras de qualidade falham.
+
+**Gold - Indicadores analíticos**
+
+- Total de reservas e noites.
+- Receita bruta e taxas do Airbnb.
+- Receita após taxas.
+- Receita média por noite.
+- Agregação mensal das receitas.
+
+## Orquestração
+
+As etapas são executadas pelo Databricks Lakeflow Jobs, respeitando as dependências:
+
+Bronze → Silver → Gold
+
+A execução do pipeline foi concluída com sucesso, com duração registrada de 1 minuto e 12 segundos.
+
+O Job pode ser executado manualmente. Não foi configurado um agendamento periódico.
+
+## Resultados
+
+| Indicador | Resultado |
+|---|---:|
+| Reservas processadas | 17 |
+| Noites reservadas | 18 |
+| Receita bruta | R$ 4.842,03 |
+| Taxas do Airbnb | R$ 220,46 |
+| Total recebido | R$ 4.621,58 |
+| Média recebida por noite | R$ 256,75 |
+
+Foi identificada e documentada uma diferença financeira de R$ 0,01 em uma reserva, preservando os valores originais.
+
+## Visualização
+
+Os resultados da camada Gold são consultados por uma aplicação Streamlit publicada no Databricks Apps, utilizando um SQL Warehouse.
+
+**[Acessar o dashboard](https://airbnb-analytics-databricks-7474656137442003.aws.databricksapps.com)**
+
+## Tecnologias
+
+- Python e PySpark
+- Databricks Free Edition
+- Databricks Lakeflow Jobs
+- SQL
+- Delta Lake
+- Unity Catalog
+- Streamlit
+- Pandas
+- Git e GitHub
+
+## Estrutura do projeto
+
+- `notebooks/01_ingestao_bronze.py` - Ingestão dos dados.
+- `notebooks/02_tratamento_silver.py` - Tratamento e validações.
+- `notebooks/03_indicadores_gold.py` - Indicadores analíticos.
+- `streamlit_app/app.py` - Dashboard Streamlit.
+- `streamlit_app/app.yaml` - Configuração do aplicativo.
+- `streamlit_app/requirements.txt` - Dependências Python.
+
+## Origem dos dados
+
+Os dados utilizados são provenientes do projeto pessoal [Airbnb Superhost Analytics](https://github.com/homerocamargo/airbnb-superhost-analytics), desenvolvido com informações reais e anonimizadas de uma propriedade administrada pelo autor.
+
+## Objetivo de aprendizagem
+
+O projeto foi desenvolvido para adquirir experiência prática com ferramentas e conceitos de Engenharia de Dados, especialmente pipelines, processamento com PySpark, validação de dados, armazenamento Delta Lake e orquestração de tarefas.
+
+O conjunto de dados é pequeno e não representa um teste de desempenho de processamento distribuído em larga escala.
