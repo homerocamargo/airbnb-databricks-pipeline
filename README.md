@@ -4,6 +4,16 @@ Projeto de Engenharia de Dados desenvolvido com **Databricks, PySpark, SQL e Del
 
 O objetivo é construir um pipeline de ingestão, tratamento, validação e transformação dos dados, disponibilizando indicadores financeiros em uma aplicação Streamlit conectada ao Databricks.
 
+## Preview
+
+### Dashboard
+
+![Dashboard do projeto](images/dashboard.png)
+
+### Pipeline no Databricks
+
+![Pipeline Bronze-Silver-Gold com status Succeeded](images/pipeline.png)
+
 ## Arquitetura
 
 O projeto utiliza a arquitetura Medallion, organizada em três camadas:
@@ -35,7 +45,7 @@ O projeto utiliza a arquitetura Medallion, organizada em três camadas:
 
 As etapas são executadas pelo Databricks Lakeflow Jobs, respeitando as dependências:
 
-Bronze → Silver → Gold
+Bronze -> Silver -> Gold
 
 A execução do pipeline foi concluída com sucesso, com duração registrada de 1 minuto e 12 segundos.
 
@@ -59,6 +69,8 @@ Foi identificada e documentada uma diferença financeira de R$ 0,01 em uma reser
 Os resultados da camada Gold são consultados por uma aplicação Streamlit publicada no Databricks Apps, utilizando um SQL Warehouse.
 
 **[Acessar o dashboard](https://airbnb-analytics-databricks-7474656137442003.aws.databricksapps.com)**
+
+> Observação: o dashboard utiliza o Databricks Free Edition e pode ficar temporariamente indisponível quando o aplicativo estiver parado. A reativação depende do responsável pelo projeto.
 
 ## Tecnologias
 
